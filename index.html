@@ -936,92 +936,226 @@
         
 
     
-        /* === VAKIL_V10_PATCH_CSS_START === */
-        /* پنجره دیالوگ کاملاً متوازن، یک‌دست و ایمن برای ویندوز و اندروید کم‌رزولوشن */
-        #dialogue-modal {
-            bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
-            padding-left: 8px !important;
-            padding-right: 8px !important;
+        
+
+    
+        /* === VAKIL_V11_MOBILE_FIX_CSS_START === */
+        /* ۱. جلوگیری قطعی از نصف سیاه شدن صفحه: بوم همیشه ۱۰۰٪ کانتینر را پر کند */
+        #game-container {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            overflow: hidden !important;
+            background-color: #07090f !important;
         }
-        #dialogue-modal > .glass-panel {
-            max-height: 80vh !important;
-            overflow-y: auto !important;
-            -webkit-overflow-scrolling: touch !important;
-            overscroll-behavior: contain !important;
-            touch-action: pan-y !important;
+        #game-container > canvas,
+        #game-canvas {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            display: block !important;
+            position: absolute !important;
+            inset: 0 !important;
         }
 
-        /* چیدمان تمیز و منظم گزینه‌های چهارگزینه‌ای در تمام مراحل */
-        #dlg-choices {
-            display: grid !important;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 8px !important;
-            justify-content: stretch !important;
+        /* ۲. آزادسازی اسکرول لمسی در هر دو محور برای چرخش افقی واقعی و مجازی */
+        .custom-scroll,
+        #dialogue-modal,
+        #dialogue-modal *,
+        #briefing-modal *,
+        #folder-album-modal *,
+        #settings-modal *,
+        #stage-map-modal *,
+        #dossier-modal *,
+        #criminology-modal *,
+        #sherlock-modal *,
+        #student-cert-modal *,
+        #start-screen *,
+        #end-screen * {
+            touch-action: pan-x pan-y !important;
+            -webkit-overflow-scrolling: touch !important;
         }
-        #dlg-choices button {
-            width: 100%;
-            text-align: right;
-            justify-content: flex-start;
-            line-height: 1.45;
-            white-space: normal;
-            word-break: break-word;
+        button, a, input, select {
             touch-action: manipulation !important;
         }
 
-        /* اندازه متعادل تصویر داخل دیالوگ تا گزینه‌ها را به بیرون صفحه هل ندهد */
+        /* ۳. پنجره دیالوگ و محاکمه کاملاً متوازن برای ویندوز و موبایل */
+        #dialogue-modal:not(.hidden) {
+            position: absolute !important;
+            inset: 0 !important;
+            z-index: 62 !important;
+            display: flex !important;
+            align-items: flex-end !important;
+            justify-content: center !important;
+            padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px !important;
+            pointer-events: auto !important;
+            background: rgba(3, 6, 14, 0.28) !important;
+        }
+        #dialogue-modal > .glass-panel {
+            width: 100% !important;
+            max-width: 780px !important;
+            max-height: calc(100% - 8px) !important;
+            overflow-y: auto !important;
+            overscroll-behavior: contain !important;
+            padding: 14px 16px !important;
+            border-radius: 20px !important;
+        }
+
+        /* چیدمان تمیز و یک‌دست گزینه‌های چهارگزینه‌ای */
+        #dlg-choices {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important;
+            gap: 8px !important;
+            justify-content: stretch !important;
+            clear: both !important;
+        }
+        #dlg-choices button {
+            width: 100% !important;
+            text-align: right !important;
+            justify-content: flex-start !important;
+            line-height: 1.4 !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+            pointer-events: auto !important;
+        }
+        #dlg-choices button:only-child {
+            grid-column: 1 / -1 !important;
+            justify-content: center !important;
+            text-align: center !important;
+        }
+
         #dlg-scene-img-wrap {
             margin-bottom: 8px !important;
         }
         #dlg-scene-img {
-            max-height: 165px !important;
+            max-height: 155px !important;
             object-fit: cover !important;
         }
 
-        /* فشرده‌سازی اختصاصی برای گوشی‌های اندرویدی و صفحات با ارتفاع کم */
-        body.os-mobile #dialogue-modal > .glass-panel,
-        @media (max-height: 520px) {
-            #dialogue-modal > .glass-panel {
-                max-height: 74vh !important;
-                padding: 9px 11px !important;
-                border-radius: 16px !important;
-            }
+        /* ۴. بهینه‌سازی اختصاصی موبایل (گوشی‌های اندروید و آیفون در حالت افقی و افقی مجازی) */
+        body.os-mobile #dialogue-modal:not(.hidden) {
+            padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)) 8px !important;
+        }
+        body.os-mobile #dialogue-modal > .glass-panel {
+            max-height: calc(100% - 4px) !important;
+            padding: 8px 11px !important;
+            border-radius: 15px !important;
+        }
+        body.os-mobile #dialogue-modal > .glass-panel > div:first-child {
+            margin-bottom: 5px !important;
         }
         body.os-mobile #dlg-avatar {
-            width: 34px !important;
-            height: 34px !important;
-            font-size: 18px !important;
-            border-radius: 10px !important;
+            width: 30px !important;
+            height: 30px !important;
+            font-size: 16px !important;
+            border-radius: 9px !important;
         }
         body.os-mobile #dlg-speaker {
-            font-size: 13px !important;
+            font-size: 12px !important;
+            line-height: 1.25 !important;
         }
         body.os-mobile #dlg-role {
-            font-size: 10px !important;
+            font-size: 9.5px !important;
         }
-        body.os-mobile #dlg-scene-img {
-            max-height: 86px !important;
-        }
-        body.os-mobile #dlg-text {
-            font-size: 11.5px !important;
-            line-height: 1.5 !important;
-            margin-bottom: 8px !important;
-            min-height: auto !important;
-        }
-        body.os-mobile #dlg-choices {
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)) !important;
-            gap: 6px !important;
-        }
-        body.os-mobile #dlg-choices button {
-            padding: 6px 9px !important;
-            font-size: 10.5px !important;
+        /* قرارگیری تصویر صحنه به‌صورت بندانگشتی شیک در سمت چپ متن تا گزینه‌ها هرگز به بیرون هل داده نشوند */
+        body.os-mobile #dlg-scene-img-wrap {
+            float: left !important;
+            width: 126px !important;
+            max-width: 32% !important;
+            margin: 0 0 6px 10px !important;
             border-radius: 10px !important;
         }
-        @media (max-width: 480px) {
-            body.os-mobile #dlg-choices {
-                grid-template-columns: 1fr !important;
-            }
+        body.os-mobile #dlg-scene-img {
+            width: 100% !important;
+            height: 68px !important;
+            max-height: 68px !important;
+            object-fit: cover !important;
         }
-        /* === VAKIL_V10_PATCH_CSS_END === */
+        body.os-mobile .dlg-img-zoom-badge {
+            font-size: 8px !important;
+            padding: 1px 5px !important;
+            bottom: 3px !important;
+            left: 4px !important;
+        }
+        body.os-mobile #dlg-text {
+            font-size: 11px !important;
+            line-height: 1.48 !important;
+            margin-bottom: 7px !important;
+            min-height: 0 !important;
+        }
+        body.os-mobile #dlg-choices {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 5px !important;
+            margin-top: 4px !important;
+        }
+        body.os-mobile #dlg-choices button {
+            padding: 6px 8px !important;
+            font-size: 10px !important;
+            min-height: 32px !important;
+            border-radius: 9px !important;
+        }
+
+        /* مخفی کردن کنترل‌های لمسی پس‌زمینه هنگام باز بودن دیالوگ تا روی گزینه‌ها نیفتند */
+        body.os-mobile.dialogue-open #joystick-zone,
+        body.os-mobile.dialogue-open .mobile-action-cluster,
+        body.os-mobile.dialogue-open #side-tool-dock,
+        body.os-mobile.dialogue-open #interact-prompt {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        /* ۵. جلوگیری از بیرون‌زدن تمام مودال‌ها در حالت افقی مجازی موبایل (جایگزینی vh با %) */
+        body.os-mobile #briefing-modal,
+        body.os-mobile #folder-album-modal,
+        body.os-mobile #settings-modal,
+        body.os-mobile #stage-map-modal,
+        body.os-mobile #dossier-modal,
+        body.os-mobile #criminology-modal,
+        body.os-mobile #sherlock-modal,
+        body.os-mobile #student-cert-modal,
+        body.os-mobile #end-screen,
+        body.os-mobile #keypad-modal,
+        body.os-mobile #start-screen {
+            position: absolute !important;
+            inset: 0 !important;
+            padding: 6px !important;
+        }
+        body.os-mobile #briefing-modal > .glass-panel,
+        body.os-mobile #folder-album-modal > .glass-panel,
+        body.os-mobile #settings-modal > .glass-panel,
+        body.os-mobile #stage-map-modal > .glass-panel,
+        body.os-mobile #dossier-modal > .glass-panel,
+        body.os-mobile #criminology-modal > .glass-panel,
+        body.os-mobile #sherlock-modal > .glass-panel,
+        body.os-mobile #student-cert-modal > .cert-box,
+        body.os-mobile #end-screen > .glass-panel,
+        body.os-mobile #keypad-modal > .glass-panel,
+        body.os-mobile #start-screen > .glass-panel {
+            max-height: calc(100% - 8px) !important;
+            overflow-y: auto !important;
+            padding: 10px 12px !important;
+            border-radius: 16px !important;
+        }
+        body.os-mobile .story-frame-box {
+            min-height: 76px !important;
+            max-height: 112px !important;
+        }
+        body.os-mobile .story-frame-box img {
+            max-height: 112px !important;
+        }
+        body.os-mobile #story-slide-text {
+            min-height: 0 !important;
+            font-size: 11px !important;
+            line-height: 1.5 !important;
+        }
+
+        /* نمایشگر تمام‌صفحه فقط وقتی کاربر روی عکس کلیک کند */
+        #img-lightbox {
+            position: absolute !important;
+            inset: 0 !important;
+        }
+        /* === VAKIL_V11_MOBILE_FIX_CSS_END === */
 
     </style>
 </head>
@@ -11306,6 +11440,174 @@ const Game = {
     console.log('✅ پچ نسخه ۱۰ (رفع باگ مرحله ۱۱، گزینه صحیح طلایی، حذف تمام‌صفحه خودکار، حذف صدای دادگاه و بهینه‌سازی اندروید) فعال شد.');
 })();
 /* === VAKIL_V10_PATCH_JS_END === */
+
+
+
+/* === VAKIL_V11_MOBILE_FIX_JS_START === */
+(function () {
+    'use strict';
+
+    // ------------------------------------------------------------------------
+    // ۱. موتور یکپارچه تنظیم اندازه صفحه و رندرر سه‌بعدی (رفع قطعی نصف سیاه شدن صفحه!)
+    //    - ابعاد واقعی قابل مشاهده (visualViewport) را می‌خواند تا زیر نوار آدرس
+    //      مرورگر اندروید و آیفون نرود.
+    //    - هر فراخوانی خارجی به renderer.setSize را با ابعاد واقعی کانتینر
+    //      همگام می‌کند تا بوم همیشه ۱۰۰٪ صفحه را پر کند.
+    // ------------------------------------------------------------------------
+    const ViewportGuard = {
+        origSetSize: null,
+        syncing: false,
+
+        getRealViewport() {
+            const vv = window.visualViewport;
+            const w = Math.round(vv ? vv.width : window.innerWidth) || window.innerWidth || 360;
+            const h = Math.round(vv ? vv.height : window.innerHeight) || window.innerHeight || 640;
+            return { w, h };
+        },
+
+        isMobileMode() {
+            if (window.Game && Game.settings && Game.settings.os === 'mobile') return true;
+            if (document.body.classList.contains('os-mobile')) return true;
+            return ('ontouchstart' in window && Math.min(window.innerWidth, window.innerHeight) < 768);
+        },
+
+        installRendererHook() {
+            if (!window.Game || !Game.renderer || this.origSetSize) return;
+            this.origSetSize = Game.renderer.setSize.bind(Game.renderer);
+            const self = this;
+
+            // محافظت دائمی روی renderer.setSize تا هیچ تابع قدیمی (مثل MobileFPS) بوم را نصفه نکند
+            Game.renderer.setSize = function (width, height, updateStyle) {
+                if (self.syncing) {
+                    return self.origSetSize(width, height, false);
+                }
+                const container = document.getElementById('game-container');
+                const cw = (container && container.clientWidth) ? container.clientWidth : width;
+                const ch = (container && container.clientHeight) ? container.clientHeight : height;
+                if (Game.camera && cw > 0 && ch > 0) {
+                    Game.camera.aspect = cw / ch;
+                    Game.camera.updateProjectionMatrix();
+                }
+                return self.origSetSize(cw, ch, false);
+            };
+        },
+
+        sync() {
+            const container = document.getElementById('game-container');
+            if (!container) return;
+
+            const { w: rawW, h: rawH } = this.getRealViewport();
+            const isMobile = this.isMobileMode();
+            const isPortrait = rawH > rawW;
+
+            let targetW = rawW;
+            let targetH = rawH;
+
+            if (isMobile && isPortrait) {
+                // حالت افقی مجازی بدون نیاز به باز کردن قفل چرخش گوشی
+                container.classList.add('virtual-landscape');
+                targetW = rawH;
+                targetH = rawW;
+                container.style.width = `${targetW}px`;
+                container.style.height = `${targetH}px`;
+                container.style.transform = `translateX(${rawW}px) rotate(90deg)`;
+            } else {
+                container.classList.remove('virtual-landscape');
+                container.style.width = `${targetW}px`;
+                container.style.height = `${targetH}px`;
+                container.style.transform = 'none';
+            }
+
+            if (window.Game && Game.renderer && Game.camera) {
+                this.installRendererHook();
+                this.syncing = true;
+                try {
+                    const canvas = Game.renderer.domElement;
+                    if (canvas) {
+                        canvas.style.width = '100%';
+                        canvas.style.height = '100%';
+                    }
+                    const dpr = isMobile
+                        ? Math.min(window.devicePixelRatio || 1, targetW < 750 ? 1.35 : 1.6)
+                        : Math.min(window.devicePixelRatio || 1, 2);
+                    Game.renderer.setPixelRatio(dpr);
+                    Game.camera.aspect = targetW / targetH;
+                    if (isMobile) {
+                        Game.camera.fov = document.body.classList.contains('sherlock-active') ? 61 : 74;
+                    } else {
+                        Game.camera.fov = document.body.classList.contains('sherlock-active') ? 61 : 68;
+                    }
+                    Game.camera.updateProjectionMatrix();
+                    this.origSetSize(targetW, targetH, false);
+                } finally {
+                    this.syncing = false;
+                }
+            }
+        }
+    };
+
+    // ------------------------------------------------------------------------
+    // ۲. مدیریت تمیز کلاس dialogue-open برای مخفی‌سازی کنترل‌های لمسی حین دیالوگ
+    //    و اسکرول به بالای پنجره دیالوگ در هر چالش جدید
+    // ------------------------------------------------------------------------
+    const prevOpenDlgV11 = Game.openDialogue.bind(Game);
+    Game.openDialogue = function (cfg) {
+        prevOpenDlgV11(cfg);
+        document.body.classList.add('dialogue-open');
+        const panel = document.querySelector('#dialogue-modal > .glass-panel');
+        if (panel) panel.scrollTop = 0;
+    };
+
+    const prevCloseDlgV11 = Game.closeDialogue.bind(Game);
+    Game.closeDialogue = function () {
+        prevCloseDlgV11();
+        document.body.classList.remove('dialogue-open');
+    };
+
+    // ------------------------------------------------------------------------
+    // ۳. اتصال به تمام نقاط تغییر مرحله، تغییر سیستم‌عامل و تغییر ابعاد صفحه
+    // ------------------------------------------------------------------------
+    const prevInitV11 = Game.init.bind(Game);
+    Game.init = function () {
+        prevInitV11();
+        ViewportGuard.installRendererHook();
+        ViewportGuard.sync();
+        setTimeout(() => ViewportGuard.sync(), 180);
+    };
+
+    const prevLoadStageV11 = Game.loadStage.bind(Game);
+    Game.loadStage = function (index, isMenuPreview = false) {
+        prevLoadStageV11(index, isMenuPreview);
+        ViewportGuard.sync();
+        setTimeout(() => ViewportGuard.sync(), 120);
+    };
+
+    const prevApplyOSV11 = Game.applyOSSettings.bind(Game);
+    Game.applyOSSettings = function (mode, silent = false) {
+        prevApplyOSV11(mode, silent);
+        ViewportGuard.sync();
+        setTimeout(() => ViewportGuard.sync(), 120);
+    };
+
+    window.addEventListener('resize', () => {
+        ViewportGuard.sync();
+        setTimeout(() => ViewportGuard.sync(), 120);
+    });
+    window.addEventListener('orientationchange', () => {
+        setTimeout(() => ViewportGuard.sync(), 120);
+        setTimeout(() => ViewportGuard.sync(), 350);
+    });
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => ViewportGuard.sync());
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => ViewportGuard.sync(), 150);
+        setTimeout(() => ViewportGuard.sync(), 450);
+    });
+
+    console.log('✅ پچ نسخه ۱۱ (رفع قطعی صفحه نیمه‌سیاه موبایل و نمایش ۱۰۰٪ گزینه‌ها) فعال شد.');
+})();
+/* === VAKIL_V11_MOBILE_FIX_JS_END === */
 
 
 window.onload = function () {
